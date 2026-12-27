@@ -1,0 +1,37 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%!
+String esc(Object o){return String.valueOf(o).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;");}
+%>
+<%
+response.setHeader("Cache-Control","no-store");
+response.setHeader("Content-Security-Policy","default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+boolean home=request.getServletPath().endsWith("Welcome.jsp");
+boolean signup=request.getServletPath().endsWith("Signup.jsp");
+if(home!=(session.getAttribute("userEmail")!=null)){
+ response.sendRedirect(home?"Login.jsp":"Welcome.jsp");return;
+}
+%>
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FgpAuth · <%=home?"Account":signup?"Create account":"Sign in"%></title>
+<link rel="stylesheet" href="style.css"><script defer src="auth.js"></script></head>
+<body><main><header><span>F</span> FgpAuth</header>
+<% if(home){ %>
+<h1>Welcome, <%=esc(session.getAttribute("userName"))%></h1>
+<p><%=esc(session.getAttribute("userEmail"))%></p>
+<hr><h2>Add a passkey</h2><p>Confirm your password, then follow your device’s prompt. Next time you can use Touch ID or your screen lock.</p>
+<form data-action="register"><label>Current password<input name="password" required type="password" autocomplete="current-password"></label>
+<button>Register passkey</button></form>
+<button class="alt" data-action="logout">Sign out</button>
+<% }else{ %>
+<h1><%=signup?"Create account":"Welcome back"%></h1>
+<p><%=signup?"After signing in, you can add Touch ID.":"Enter your email to use a passkey or password."%></p>
+<form data-action="<%=signup?"signup":"password"%>">
+<% if(signup){ %><label>Name<input name="name" autocomplete="name" maxlength="80" required></label><% } %>
+<label>Email<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+<% if(!signup){ %><button type="button" data-action="login">Sign in with passkey</button><div class="or">or</div><% } %>
+<label>Password<input name="password" type="password" maxlength="256" <%=signup?"minlength='12' placeholder='At least 12 characters' autocomplete='new-password'":"autocomplete='current-password'"%> required></label>
+<button class="<%=signup?"":"alt"%>"><%=signup?"Create account":"Sign in with password"%></button></form>
+<p><a href="<%=signup?"Login":"Signup"%>.jsp"><%=signup?"Back to sign in":"Create an account"%></a></p>
+<% } %>
+<div role="status" id="status"></div></main></body></html>

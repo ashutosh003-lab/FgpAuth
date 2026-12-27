@@ -1,0 +1,17 @@
+com/yubico webauthn-server-core 2.9.0
+com/yubico yubico-util 2.9.0
+com/fasterxml/jackson/core jackson-core 2.22.2
+com/fasterxml/jackson/core jackson-annotations 2.22
+com/fasterxml/jackson/core jackson-databind 2.22.2
+com/fasterxml/jackson/dataformat jackson-dataformat-cbor 2.22.2
+com/fasterxml/jackson/datatype jackson-datatype-jdk8 2.22.2
+com/fasterxml/jackson/datatype jackson-datatype-jsr310 2.22.2
+com/google/guava guava 33.7.1-jre
+com/google/guava failureaccess 1.0.3
+com/upokecenter cbor 4.5.6
+com/github/peteroupc numbers 1.8.2
+com/github/peteroupc datautilities 1.1.0
+org/slf4j slf4j-api 1.7.36
+org/apache/httpcomponents/client5 httpclient5 5.7-alpha1
+org/apache/httpcomponents/core5 httpcore5 5.5-beta2
+com/mysql mysql-connector-j 9.7.0
